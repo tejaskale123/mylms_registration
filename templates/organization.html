@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MYLMS - Organization Registration</title>
+    <link rel="stylesheet" href="../static/css/organization.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    {% load static %}
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="left">
+            <div class="hamburger" id="hamburger-btn">
+                <span></span><span></span><span></span>
+            </div>
+            <div class="logo-box"><i data-lucide="layers"></i></div>
+            <div class="brand">
+                <div class="title">MYLMS</div>
+                <div class="subtitle">Learning Management System</div>
+            </div>
+        </div>
+        <div class="right">
+            <div class="panel-text">
+                <div class="small">ADMIN PANEL</div>
+                <div class="admin">ADMIN</div>
+            </div>
+            <div class="avatar" onclick="toggleProfileMenu()">A</div>
+            <div class="profile-dropdown" id="profileDropdown">
+                <div class="profile-header">
+                    <div class="profile-avatar">A</div>
+                    <div class="profile-info">
+                        <div class="profile-name">Admin User</div>
+                        <div class="profile-email">admin@mylms.com</div>
+                    </div>
+                </div>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item"><i data-lucide="user"></i><span>Profile Details</span></a>
+                <a href="#" class="dropdown-item"><i data-lucide="phone"></i><span>Contact Details</span></a>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item logout"><i data-lucide="log-out"></i><span>Logout</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container" id="mainContainer">
+
+        <aside class="sidebar" id="sidebar">
+            <div class="search-container">
+                <div class="search-box">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Search...">
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="{% url 'registration' %}" class="nav-item">
+                    <i data-lucide="building-2"></i><span>Organization Form</span>
+                </a>
+                <a href="{% url 'institute_page' %}" class="nav-item">
+                    <i data-lucide="school"></i><span>Institute Form</span>
+                </a>
+            </nav>
+            <div class="sidebar-settings">
+                <a href="#" class="nav-item"><i data-lucide="settings"></i><span>Settings</span></a>
+            </div>
+        </aside>
+
+        <main class="content-area">
+
+            <div class="form-panel active">
+                <div class="form-card">
+
+                    <div class="form-card-header">
+                        <div class="header-icon">
+                            <i data-lucide="building-2"></i>
+                        </div>
+                        <div>
+                            <h2>Organization Registration</h2>
+                            <p>Register a new organization</p>
+                        </div>
+                    </div>
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <div class="form-body">
+
+                            <!-- Basic Info -->
+                            <div class="form-section-title">
+                                <i data-lucide="info"></i> Basic Information
+                            </div>
+
+                            <div class="form-grid two-col">
+
+                                <div class="form-group">
+                                    <label>Organization Name *</label>
+                                    <input type="text"
+                                           name="name"
+                                           class="form-control"
+                                           placeholder="Enter organization name"
+                                           pattern="[A-Za-z ]+"
+                                           title="Only letters allowed"
+                                           required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Registration Number *</label>
+                                    <input type="text"
+                                           name="registration_number"
+                                           class="form-control"
+                                           placeholder="REG-2024-001"
+                                           pattern="[A-Za-z0-9-]+"
+                                           title="Only letters, numbers and dash allowed"
+                                           required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Email *</label>
+                                    <input type="email"
+                                           name="email"
+                                           class="form-control"
+                                           placeholder="org@example.com"
+                                           required>
+                                </div>
+
+                            </div>
+
+                            <!-- Address -->
+                            <div class="form-section-title">
+                                <i data-lucide="map-pin"></i> Address
+                            </div>
+
+                            <div class="form-grid two-col">
+
+                                <div class="form-group">
+                                    <label>Address Line 1 *</label>
+                                    <input type="text"
+                                           name="address1"
+                                           class="form-control"
+                                           required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Address Line 2</label>
+                                    <input type="text"
+                                           name="address2"
+                                           class="form-control">
+                                </div>
+
+                            </div>
+
+                            <!-- Account -->
+                            <div class="form-section-title">
+                                <i data-lucide="lock"></i> Account
+                            </div>
+
+                            <div class="form-grid two-col">
+
+                                <div class="form-group">
+                                    <label>Username *</label>
+                                    <input type="text"
+                                           name="username"
+                                           class="form-control"
+                                           pattern="[A-Za-z0-9]+"
+                                           title="Only letters and numbers allowed"
+                                           required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Password *</label>
+                                    <input type="password"
+                                           name="password"
+                                           class="form-control"
+                                           required>
+                                </div>
+
+                            </div>
+
+                            <!-- Status -->
+                            <div class="form-group">
+                                <label>Is Active</label>
+                                <select name="is_active" class="form-control">
+                                    <option value="1">Active</option>
+                                    <option value="0">Inactive</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="form-footer">
+                            <button type="submit" class="btn-submit">
+                                Register Organization
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <i data-lucide="check-circle"></i>
+        <span id="toast-msg">Success!</span>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const hamburger = document.getElementById('hamburger-btn');
+        const sidebar = document.getElementById('sidebar');
+        const mainContainer = document.getElementById('mainContainer');
+
+        function applySidebarState() {
+            const isOpen = localStorage.getItem('sidebarOpen') === 'true';
+            if (isOpen) {
+                sidebar.classList.add('active');
+                if (window.innerWidth > 768) mainContainer.style.marginLeft = '260px';
+            } else {
+                sidebar.classList.remove('active');
+                if (window.innerWidth > 768) mainContainer.style.marginLeft = '70px';
+            }
+        }
+
+        hamburger.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            if (window.innerWidth > 768) {
+                if (sidebar.classList.contains('active')) {
+                    mainContainer.style.marginLeft = '260px';
+                    localStorage.setItem('sidebarOpen', 'true');
+                } else {
+                    mainContainer.style.marginLeft = '70px';
+                    localStorage.setItem('sidebarOpen', 'false');
+                }
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth <= 768) {
+                if (!sidebar.contains(e.target) && !hamburger.contains(e.target))
+                    sidebar.classList.remove('active');
+            }
+        });
+
+        applySidebarState();
+
+        function toggleProfileMenu() {
+            document.getElementById('profileDropdown').classList.toggle('active');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+    </script>
+
+    {% if messages %}
+    <script>
+        {% for message in messages %}
+            showToast("{{ message }}");
+        {% endfor %}
+    </script>
+    {% endif %}
+
+</body>
+</html>
